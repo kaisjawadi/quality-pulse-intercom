@@ -1,0 +1,147 @@
+.pii-highlighted {
+    position: relative;
+    cursor: help;
+    padding: 0 2px;
+    margin: 0 1px;
+    display: inline;
+    border-radius: 2px;
+    --pii-highlight-color: var(--qp-pii-color, rgba(246, 117, 117, 0.8));
+    /* Force background color via CSS variable so category recoloring is O(1) */
+    background: var(--pii-highlight-color) !important;
+    background-color: var(--pii-highlight-color) !important;
+    background-image: none !important;
+    box-shadow: 0 0 0 2px var(--pii-highlight-color) !important;
+    /* Ensure text is readable */
+    color: inherit !important;
+    /* Prevent inheritance of transparent backgrounds */
+    -webkit-background-clip: padding-box !important;
+    background-clip: padding-box !important;
+}
+
+.pii-highlighted[data-type="custom"] {
+    --pii-highlight-color: var(--qp-custom-color, rgba(255, 167, 38, 0.8));
+}
+
+.pii-highlighted[data-type="internal-link"],
+.pii-highlighted.qp-internal-link {
+    --pii-highlight-color: var(--qp-internal-link-color, rgba(220, 38, 38, 0.8));
+}
+
+/* Override any nested styling inside highlighted spans */
+.pii-highlighted * {
+    background: var(--pii-highlight-color) !important;
+    background-color: var(--pii-highlight-color) !important;
+}
+
+/* Tooltip on hover */
+.pii-highlighted:hover::after {
+    content: attr(data-tooltip);
+    position: fixed;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    color: white !important;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: normal;
+    white-space: nowrap;
+    z-index: 2147483647;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+}
+
+.pii-highlighted:hover::before {
+    display: none;
+}
+
+.word-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.color-picker {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+}
+
+.word-item span {
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.pii-text-container {
+    display: inline;
+}
+
+/* ==========================================================================
+   Duplicate Ticket Detection & Nudge Styles
+   ========================================================================== */
+
+/* GPU-composited pulsing border: animating opacity on a pseudo-element avoids
+   main-thread repaints every frame while smoothly pulsing between amber and red. */
+@keyframes pp-pulse-opacity {
+    0%, 100% {
+        opacity: 0.25;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Sidebar Section Header Alert (Pulsing color-shifting outline, NO badge text) */
+.pp-header-has-duplicate {
+    position: relative !important;
+    outline: 2px solid #F59E0B;
+    outline-offset: -2px !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+    border-radius: 6px !important;
+    background-color: rgba(245, 158, 11, 0.08) !important;
+}
+
+/* Duplicate Ticket Row in Sidebar (Pulsing color-shifting outline, NO pill badge) */
+.pp-duplicate-ticket-row {
+    outline: 2px solid #F59E0B;
+    outline-offset: -2px !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+    border-radius: 6px !important;
+    background-color: rgba(254, 243, 199, 0.35) !important;
+    position: relative !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.pp-header-has-duplicate::after,
+.pp-duplicate-ticket-row::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #EF4444;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: pp-pulse-opacity 2.5s infinite ease-in-out;
+}
+
+.pp-duplicate-ticket-row:hover {
+    background-color: rgba(254, 243, 199, 0.6) !important;
+}
+
+/* ==========================================================================
+   F23 - Internal Link Leakage Highlight (loud lane, distinct from pastels)
+   ========================================================================== */
+
+/* The background/ring come from the inline --pii-highlight-color set to the
+   user's internal-link color; --qp-internal-link-text flips between white and
+   dark (computed from the color's luminance) so the text stays readable. */
+.pii-highlighted.qp-internal-link,
+.pii-highlighted.qp-internal-link * {
+    color: var(--qp-internal-link-text, #FFFFFF) !important;
+    text-shadow: none !important;
+}

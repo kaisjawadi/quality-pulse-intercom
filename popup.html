@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quality Pulse by Kais</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1 class="title">Quality Pulse</h1>
+            <p class="subtitle">By Kais | QA Version</p>
+        </div>
+        <button id="openDashboard" class="dashboard-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Dashboard
+        </button>
+    </div>
+
+    <!-- Context Panel -->
+    <div class="context-panel" id="contextPanel">
+        <span class="status-dot inactive" id="statusDot"></span>
+        <span class="status-text" id="statusText">Checking page status...</span>
+    </div>
+
+    <div class="toggle-container">
+        <span class="toggle-label">Highlight compliance</span>
+        <label class="switch">
+            <input type="checkbox" id="highlightToggle" checked>
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-container" title="Alert when a customer has duplicate open or pending tickets">
+        <span class="toggle-label">Duplicate Ticket Nudge</span>
+        <label class="switch">
+            <input type="checkbox" id="duplicateAlertsToggle" checked>
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-container" title="Flag Confluence/Slack internal links in agent messages">
+        <span class="toggle-label">Internal Link Scan</span>
+        <label class="switch">
+            <input type="checkbox" id="internalLinkToggle" checked>
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="management-section health-section">
+        <div class="card-header-row">
+            <div class="section-title">Add words to highlight</div>
+            <label class="switch" title="Toggle custom words highlighting">
+                <input type="checkbox" id="customWordsToggle" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="target-scope-container">
+            <span class="target-scope-label">Scan:</span>
+            <div class="target-pills" id="popupTargetPills" role="radiogroup" aria-label="Target messages to scan">
+                <button type="button" class="target-pill active" data-target="both" aria-checked="true" role="radio" title="Scan both agent and customer messages">Both</button>
+                <button type="button" class="target-pill" data-target="agent" aria-checked="false" role="radio" title="Scan agent messages only">Agent</button>
+                <button type="button" class="target-pill" data-target="customer" aria-checked="false" role="radio" title="Scan customer messages only">Customer</button>
+            </div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="healthWordInput" placeholder="Enter word to highlight">
+            <button id="addHealthWord">Add</button>
+        </div>
+        <div id="healthWordSuccess" class="success-message"></div>
+        <div id="healthWordWarning" class="warning-message"></div>
+        <div id="healthWordsCount" class="word-count"></div>
+        <div class="recent-words" id="healthRecentWords">
+            <div class="recent-words-title">Recently Added</div>
+            <div class="recent-words-list" id="healthRecentList"></div>
+        </div>
+    </div>
+
+
+    <!-- Undo Container -->
+    <div class="undo-container" id="undoContainer">
+        <span id="undoMessage">Word removed</span>
+        <button class="undo-btn" id="undoBtn">Undo</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+*.pem
+.DS_Store
+
+# Dependencies (installed, never committed)
+node_modules/
+
+# Generated verification build (verify/build.mjs recreates it)
+verify/.build/
+
+# Generated parity harness output (perf/parity-detect.js)
+perf/parity-*.json
