@@ -25,7 +25,11 @@ All scanning and storage run locally in the browser:
 
 *(This repository is a clean, sanitized public showcase copy of the extension.)*
 
-## Installation (Unpacked in Chrome)
+## Installation
+
+**[Install Quality Pulse from the Chrome Web Store](https://chromewebstore.google.com/detail/quality-pulse-by-kais/eliobaacpbbgehedpbpaaompplmobiok)**
+
+Or load this copy unpacked:
 
 1. Download or clone this repository.
 2. Open `chrome://extensions/` in Google Chrome.
